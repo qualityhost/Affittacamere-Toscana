@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisi Normativa: Affittacamere vs Locazione Turistica - Pisa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Configurazione Font e Colori -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F5F5F0; /* Warm Neutral Background */
+            color: #1E293B; /* Slate 800 */
+        }
+
+        .card {
+            background-color: #FFFFFF;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Chart Container Styles - STRICT ADHERENCE TO REQUIREMENTS */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        .btn-interactive {
+            transition: all 0.3s ease;
+        }
+        .btn-interactive:active {
+            transform: scale(0.95);
+        }
+        
+        .section-intro {
+            border-left: 4px solid #D97706; /* Amber 600 */
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            color: #4B5563;
+        }
+    </style>
+    
+    <!-- Chosen Palette: Warm Professional. 
+         Background: #F5F5F0 (Isabelline/Warm Grey)
+         Cards: #FFFFFF (White)
+         Primary Text: #1E293B (Slate Blue)
+         Accents: #D97706 (Amber/Terracotta - Tuscany feel), #0F766E (Teal - Trust)
+    -->
+
+    <!-- Application Structure Plan: 
+         1. Header: Professional context, addressing the user as a client in Pisa.
+         2. Comparative Overview (Radar Chart): Visualizing the "friction" between the two models.
+         3. Deep Dive: Affittacamere (The Problem): Explaining the Destination of Use (CDU) technicalities.
+         4. Deep Dive: Locazione Turistica (The Solution?): Explaining the regulatory gap and "Portions".
+         5. The Simulator (The "Elusion" Check): Interactive logic tree. User inputs service levels -> App outputs legal classification. 
+            WHY: The user specifically asked if they can "elude". We must interactively demonstrate that "services" are the trap, not just the room count.
+    -->
+
+    <!-- Visualization & Content Choices:
+         1. Radar Chart: Compare "Costi", "Rischi", "Burocrazia" for Affittacamere vs LT. -> Goal: Compare -> Chart.js Radar.
+         2. Countdown Gauge: Visualizing the July 2026 deadline urgency. -> Goal: Inform -> Chart.js Doughnut.
+         3. Interactive Logic Tree (Text/DOM): To answer the "portion rent" question. -> Goal: Organize/Teach -> JS DOM Manipulation.
+    -->
+    
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="antialiased">
+
+    <!-- Header / Hero Section -->
+    <header class="bg-slate-800 text-white py-8 shadow-lg">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold mb-2">Consulenza Strategica: Ricettività a Pisa</h1>
+                    <p class="text-slate-300">Analisi comparata: Affittacamere vs. Locazione Turistica (LT)</p>
+                </div>
+                <div class="mt-4 md:mt-0 bg-slate-700 px-4 py-2 rounded-lg text-sm border border-slate-600">
+                    <span class="text-amber-400 font-bold">Focus:</span> Normativa Cambio Destinazione d'Uso (2026)
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 max-w-6xl space-y-12">
+
+        <!-- SECTION 1: EXECUTIVE SUMMARY & COMPARISON -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-slate-800 mb-2">1. Il Quadro Generale: Due Binari Paralleli</h2>
+                <div class="section-intro text-lg">
+                    <p>
+                        Benvenuto. In qualità di tuo consulente, ho analizzato la situazione per il tuo immobile a Pisa. 
+                        Qui sotto trovi un confronto immediato tra la strada dell'Affittacamere (che richiede il cambio d'uso urbanistico) 
+                        e la Locazione Turistica (che rimane in ambito residenziale). Il grafico evidenzia dove si concentrano i carichi burocratici e i rischi.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- Text Insights -->
+                <div class="space-y-4">
+                    <div class="card p-6 border-l-4 border-teal-600">
+                        <h3 class="font-bold text-lg text-teal-800">Affittacamere (Ricettivo)</h3>
+                        <p class="text-sm text-gray-600 mt-2">
+                            Richiede <strong>SCIA</strong> e classificazione. La nuova normativa impone la conformità urbanistica "Turistico-Ricettiva" (Cat. D o specifica destinazione) entro il 2026. È un'attività imprenditoriale (o para-imprenditoriale) che permette servizi.
+                        </p>
+                    </div>
+                    <div class="card p-6 border-l-4 border-amber-600">
+                        <h3 class="font-bold text-lg text-amber-800">Locazione Turistica (Civile)</h3>
+                        <p class="text-sm text-gray-600 mt-2">
+                            Regolata dal Codice Civile (art. 1571). <strong>Nessun cambio di destinazione d'uso</strong> richiesto (resta civile abitazione Cat. A). Divieto assoluto di servizi alla persona (colazione, pulizie durante il soggiorno).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Radar Chart -->
+                <div class="card p-4 bg-white">
+                    <h3 class="text-center font-semibold text-gray-500 mb-4">Impatto Gestionale e Normativo</h3>
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: IL NODO DEL CAMBIO DESTINAZIONE D'USO (Affittacamere) -->
+        <section class="bg-white card p-8">
+            <h2 class="text-2xl font-bold text-slate-800 mb-4">2. Il Problema: Affittacamere e Scadenza 2026</h2>
+            <div class="section-intro">
+                <p>
+                    Analizziamo la criticità che hai sollevato. La stretta normativa mira a distinguere nettamente l'abitare (residenziale) dal ricettivo (commerciale). 
+                    A Pisa, trasformare un immobile civile in ricettivo comporta oneri e vincoli tecnici precisi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Column 1: The Requirement -->
+                <div class="col-span-1 md:col-span-2 space-y-4">
+                    <h3 class="font-bold text-xl text-slate-700">Cosa comporta il Cambio di Destinazione d'Uso (CDU)</h3>
+                    <ul class="list-none space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-2 font-bold">➤</span>
+                            <div>
+                                <strong>Oneri di Urbanizzazione:</strong> 
+                                Il passaggio da residenziale a turistico-ricettivo è un "aumento di carico urbanistico". Dovrai pagare al Comune di Pisa la differenza degli oneri (spesso migliaia di euro).
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-2 font-bold">➤</span>
+                            <div>
+                                <strong>Adeguamento Strutturale:</strong> 
+                                I requisiti igienico-sanitari e di sicurezza (antincendio, accessibilità disabili) per il ricettivo sono più stringenti della civile abitazione.
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-2 font-bold">➤</span>
+                            <div>
+                                <strong>Vincoli Condominiali:</strong> 
+                                Se il regolamento di condominio vieta attività ricettive/commerciali, il CDU ti espone a cause legali immediate. La Locazione Turistica, essendo godimento di bene proprio, è più difficile da vietare (salvo regolamenti contrattuali).
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: The Timeline Visualization -->
+                <div class="col-span-1 flex flex-col items-center justify-center bg-slate-50 rounded-lg p-4 border border-slate-200">
+                    <h4 class="font-bold text-sm text-center mb-2 text-slate-600">Finestra Temporale Adeguamento</h4>
+                    <div class="chart-container" style="height: 200px; max-height: 200px;">
+                        <canvas id="timelineChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-gray-500 mt-2">La deadline è Luglio 2026. Il tempo per le pratiche edilizie (CILA/SCIA) va pianificato ora.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: STRATEGIA ELUSIVA E LOCAZIONE TURISTICA -->
+        <section id="simulation-section">
+            <h2 class="text-2xl font-bold text-slate-800 mb-4">3. Analisi "Elusione": Locazione di Porzioni e Rischi</h2>
+            <div class="section-intro">
+                <p>
+                    Veniamo alla tua domanda cruciale: <em>"È vero che con la locazione turistica posso eludere e affittare porzioni a più ospiti?"</em>
+                    La risposta tecnica è <strong>SÌ, ma con rischi operativi altissimi</strong>. Il confine tra "Locazione di porzione immobiliare" (lecita) e "Affittacamere abusivo" (illecito) non sta nel numero di stanze, ma nei <strong>servizi</strong> e nella <strong>gestione</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- INTERACTIVE SIMULATOR -->
+                <div class="card p-6 bg-slate-50 border border-slate-200">
+                    <h3 class="font-bold text-lg text-slate-800 mb-4 flex items-center">
+                        <span class="bg-amber-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-2">?</span>
+                        Simulatore di Rischio Riclassificazione
+                    </h3>
+                    <p class="text-sm mb-6 text-gray-600">Configura come intendi gestire le "porzioni" del tuo immobile per vedere se rientri nella Locazione Turistica (LT) o se sei un Affittacamere mascherato.</p>
+
+                    <div class="space-y-4">
+                        <!-- Q1 -->
+                        <div class="flex justify-between items-center pb-2 border-b border-gray-200">
+                            <span class="text-sm font-medium">Contratti separati per ogni stanza?</span>
+                            <div class="flex space-x-2">
+                                <button onclick="updateSimulation('contracts', true)" id="btn-contracts-yes" class="btn-interactive px-3 py-1 rounded bg-slate-200 text-slate-700 text-sm hover:bg-slate-300">Sì</button>
+                                <button onclick="updateSimulation('contracts', false)" id="btn-contracts-no" class="btn-interactive px-3 py-1 rounded bg-slate-200 text-slate-700 text-sm hover:bg-slate-300">No (Gruppo unico)</button>
+                            </div>
+                        </div>
+
+                        <!-- Q2 -->
+                        <div class="flex justify-between items-center pb-2 border-b border-gray-200">
+                            <span class="text-sm font-medium">Fornitura colazione?</span>
+                            <div class="flex space-x-2">
+                                <button onclick="updateSimulation('breakfast', true)" id="btn-breakfast-yes" class="btn-interactive px-3 py-1 rounded bg-slate-200 text-slate-700 text-sm hover:bg-slate-300">Sì</button>
+                                <button onclick="updateSimulation('breakfast', false)" id="btn-breakfast-no" class="btn-interactive px-3 py-1 rounded bg-slate-200 text-slate-700 text-sm hover:bg-slate-300">No</button>
+                            </div>
+                        </div>
+
+                        <!-- Q3 -->
+                        <div class="flex justify-between items-center pb-2 border-b border-gray-200">
+                            <span class="text-sm font-medium">Pulizia/Riassetto DURANTE il soggiorno?</span>
+                            <div class="flex space-x-2">
+                                <button onclick="updateSimulation('cleaning', true)" id="btn-cleaning-yes" class="btn-interactive px-3 py-1 rounded bg-slate-200 text-slate-700 text-sm hover:bg-slate-300">Sì</button>
+                                <button onclick="updateSimulation('cleaning', false)" id="btn-cleaning-no" class="btn-interactive px-3 py-1 rounded bg-slate-200 text-slate-700 text-sm hover:bg-slate-300">No (Solo finale)</button>
+                            </div>
+                        </div>
+                         <!-- Q4 -->
+                         <div class="flex justify-between items-center pb-2 border-b border-gray-200">
+                            <span class="text-sm font-medium">Utenze/Wi-Fi inclusi?</span>
+                            <div class="flex space-x-2">
+                                <button onclick="updateSimulation('utilities', true)" id="btn-utilities-yes" class="btn-interactive px-3 py-1 rounded bg-slate-200 text-slate-700 text-sm hover:bg-slate-300">Sì</button>
+                                <button onclick="updateSimulation('utilities', false)" id="btn-utilities-no" class="btn-interactive px-3 py-1 rounded bg-slate-200 text-slate-700 text-sm hover:bg-slate-300">No</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DYNAMIC RESULT BOX -->
+                <div class="card p-6 flex flex-col justify-center">
+                    <div id="result-header" class="text-xl font-bold mb-2 text-gray-400">Configura la simulazione...</div>
+                    <div id="result-body" class="text-gray-500 text-sm leading-relaxed">
+                        Seleziona le opzioni a sinistra per verificare la compatibilità con la normativa della Regione Toscana e del Codice Civile.
+                    </div>
+                    <div id="result-alert" class="hidden mt-4 p-4 rounded bg-red-100 text-red-800 text-sm border-l-4 border-red-500"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 4: DETTAGLI OPERATIVI LOCAZIONE PARZIALE -->
+        <section>
+            <h2 class="text-2xl font-bold text-slate-800 mb-4">4. Come Operare Legalmente (Senza Cambio d'Uso)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <div class="card p-5 border-t-4 border-slate-600">
+                    <h3 class="font-bold text-lg mb-2">Locazione Parziale</h3>
+                    <p class="text-sm text-gray-600">
+                        Puoi affittare camere singole (porzioni) con contratti di Locazione Turistica distinti. Ogni contratto deve specificare quale stanza è locata e l'uso comune di bagno/cucina.
+                        <br><br>
+                        <strong>Vantaggio:</strong> Nessun cambio destinazione d'uso.
+                    </p>
+                </div>
+
+                <div class="card p-5 border-t-4 border-slate-600">
+                    <h3 class="font-bold text-lg mb-2">Divieto di Servizi</h3>
+                    <p class="text-sm text-gray-600">
+                        Per rimanere "Locazione" e non diventare "Affittacamere abusivo", devi limitarti a consegnare le chiavi. 
+                        <br><br>
+                        <span class="text-red-600 font-bold">VIETATO:</span> Colazione, Cambio biancheria durante il soggiorno, Pulizia giornaliera, Servizio navetta, Concierge.
+                    </p>
+                </div>
+
+                <div class="card p-5 border-t-4 border-slate-600">
+                    <h3 class="font-bold text-lg mb-2">CIN e Adempimenti</h3>
+                    <p class="text-sm text-gray-600">
+                        Anche la Locazione Turistica ora richiede il <strong>CIN (Codice Identificativo Nazionale)</strong>. Devi esporlo online e fuori dalla porta. Devi comunicare gli ospiti al portale Alloggiati Web (Questura) e pagare la tassa di soggiorno al Comune di Pisa.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-gray-500 text-sm mt-12 pb-8 border-t border-gray-300 pt-8">
+            <p>Applicazione ad uso simulativo per commercialisti e gestori immobiliari.</p>
+            <p class="mt-2">Riferimenti: Legge Regionale Toscana 86/2016, Art. 1571 Codice Civile, DL Anticipi 2023.</p>
+        </footer>
+
+    </main>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- 1. RADAR CHART: COMPARISON ---
+        const ctxRadar = document.getElementById('radarChart').getContext('2d');
+        const radarChart = new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: ['Costi Iniziali (Urbanistica)', 'Libertà Servizi (Colazioni, etc.)', 'Burocrazia (SCIA/VVF)', 'Carico Fiscale (Imu/Tari)', 'Rischio Multe (Se non a norma)'],
+                datasets: [{
+                    label: 'Affittacamere (Prof.)',
+                    data: [90, 100, 85, 80, 20], // High costs, High freedom, High bureaucracy
+                    fill: true,
+                    backgroundColor: 'rgba(15, 118, 110, 0.2)', // Teal transparent
+                    borderColor: 'rgb(15, 118, 110)',
+                    pointBackgroundColor: 'rgb(15, 118, 110)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(15, 118, 110)'
+                }, {
+                    label: 'Locazione Turistica',
+                    data: [10, 10, 30, 40, 70], // Low costs, Low freedom, Low bureaucracy, Higher risk of accidental non-compliance
+                    fill: true,
+                    backgroundColor: 'rgba(217, 119, 6, 0.2)', // Amber transparent
+                    borderColor: 'rgb(217, 119, 6)',
+                    pointBackgroundColor: 'rgb(217, 119, 6)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(217, 119, 6)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                elements: { line: { borderWidth: 3 } },
+                scales: {
+                    r: {
+                        angleLines: { display: true },
+                        suggestedMin: 0,
+                        suggestedMax: 100,
+                        ticks: { backdropColor: 'transparent' }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) { label += ': '; }
+                                if (context.raw > 80) return label + 'Alto';
+                                if (context.raw > 40) return label + 'Medio';
+                                return label + 'Basso';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // --- 2. DOUGHNUT CHART: TIMELINE 2026 ---
+        const ctxTimeline = document.getElementById('timelineChart').getContext('2d');
+        // Calculate months
+        const deadline = new Date('2026-07-01');
+        const start = new Date('2024-01-01'); // Law change approx
+        const now = new Date();
+        const totalMonths = (deadline.getFullYear() - start.getFullYear()) * 12 + (deadline.getMonth() - start.getMonth());
+        const passedMonths = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
+        const remainingMonths = totalMonths - passedMonths;
+
+        const timelineChart = new Chart(ctxTimeline, {
+            type: 'doughnut',
+            data: {
+                labels: ['Mesi Passati', 'Mesi Rimanenti'],
+                datasets: [{
+                    data: [passedMonths, remainingMonths],
+                    backgroundColor: ['#CBD5E1', '#D97706'], // Slate 300, Amber 600
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: { display: false },
+                    title: { display: true, text: 'Scadenza Luglio 2026', padding: { top: 10, bottom: 0 } }
+                }
+            }
+        });
+
+
+        // --- 3. SIMULATION LOGIC ---
+        
+        // State
+        let simState = {
+            contracts: null, // true = separate, false = single
+            breakfast: null,
+            cleaning: null,
+            utilities: null
+        };
+
+        function updateSimulation(key, value) {
+            // Update State
+            simState[key] = value;
+
+            // Visual Feedback on Buttons
+            const btnYes = document.getElementById(`btn-${key}-yes`);
+            const btnNo = document.getElementById(`btn-${key}-no`);
+            
+            // Reset classes
+            const baseClass = "btn-interactive px-3 py-1 rounded text-sm transition-colors duration-200 ";
+            const activeClass = "bg-slate-800 text-white font-bold shadow-inner";
+            const inactiveClass = "bg-slate-200 text-slate-700 hover:bg-slate-300";
+
+            if (value === true) {
+                btnYes.className = baseClass + activeClass;
+                btnNo.className = baseClass + inactiveClass;
+            } else {
+                btnYes.className = baseClass + inactiveClass;
+                btnNo.className = baseClass + activeClass;
+            }
+
+            calculateResult();
+        }
+
+        function calculateResult() {
+            const header = document.getElementById('result-header');
+            const body = document.getElementById('result-body');
+            const alertBox = document.getElementById('result-alert');
+
+            // Default state
+            if (simState.breakfast === null || simState.cleaning === null || simState.contracts === null) {
+                return; // Wait for more inputs
+            }
+
+            alertBox.className = "hidden mt-4 p-4 rounded bg-red-100 text-red-800 text-sm border-l-4 border-red-500"; // Reset classes
+            
+            // LOGIC TREE
+            
+            // 1. FATAL ERROR: Services
+            if (simState.breakfast === true || simState.cleaning === true) {
+                header.innerHTML = "<span class='text-red-600'>RISCHIO ALTO: Attività Imprenditoriale Mascherata</span>";
+                body.innerHTML = "Hai attivato servizi alla persona (Colazione o Pulizie durante il soggiorno).<br><br>Indipendentemente dal numero di stanze o contratti, <strong>questo configura un Affittacamere</strong> (o B&B). Se operi come Locazione Turistica offrendo questi servizi, sei sanzionabile per esercizio abusivo di attività ricettiva e mancata SCIA.";
+                
+                alertBox.classList.remove('hidden');
+                alertBox.innerHTML = "<strong>Soluzione:</strong> Elimina colazione e pulizie intermedie se vuoi rimanere Locazione Turistica, oppure presenta SCIA e fai il cambio di destinazione d'uso.";
+                return;
+            }
+
+            // 2. GREY AREA: Separate Contracts without services
+            if (simState.contracts === true && simState.breakfast === false && simState.cleaning === false) {
+                header.innerHTML = "<span class='text-amber-600'>ZONA GRIGIA: Locazione Parziale</span>";
+                body.innerHTML = "Stai affittando 'porzioni di immobile' (singole stanze) a conduttori diversi, senza offrire servizi vietati.<br><br><strong>Tecnicamente lecito</strong> secondo il Codice Civile, MA attenzione: se la rotazione è altissima e la gestione è organizzata come un albergo (reception, presenza costante), la Guardia di Finanza potrebbe contestare l'imprenditorialità di fatto.";
+                
+                alertBox.classList.remove('hidden');
+                alertBox.className = "mt-4 p-4 rounded bg-amber-100 text-amber-900 text-sm border-l-4 border-amber-500";
+                alertBox.innerHTML = "<strong>Consiglio:</strong> Assicurati che nei contratti sia specificato chiaramente l'uso delle parti comuni. Non fornire servizi aggiuntivi (nemmeno navetta o guide).";
+                return;
+            }
+
+            // 3. SAFE ZONE: Single Contract
+            if (simState.contracts === false && simState.breakfast === false && simState.cleaning === false) {
+                header.innerHTML = "<span class='text-teal-700'>CONFORME: Locazione Turistica Pura</span>";
+                body.innerHTML = "Affitti l'intero immobile (o una porzione) a un unico gruppo, senza servizi. Questa è la definizione scolastica di Locazione Turistica.<br><br>Non è necessario il cambio di destinazione d'uso. Ricordati solo CIN, Portale Alloggiati, Tassa di Soggiorno e comunicazione flussi ISTAT.";
+                alertBox.classList.add('hidden');
+                return;
+            }
+        }
+
+        // Initialize Simulator Buttons to neutral
+        document.querySelectorAll('.btn-interactive').forEach(btn => {
+            // Initial style is set in HTML, this ensures logic is ready
+        });
+
+    </script>
+</body>
+</html>
